@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-viewer-font="anthropic" style="color-scheme: dark;"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quel équipement GPS monter ?</title>
+<meta name="claude:search" content="Arbre de décision interactif pour choisir l’équipement de guidage GPS à monter sur une machine agricole selon la prédisposition, l’écran intégré AFS 700 ou AFS 700 Pro Plus et la présence d’ISOBUS. Le visiteur répond à quelques questions et obtient le matériel compatible. Aussi appelé outil de configuration agriculture de précision.">
+<style>
+:root{--bg:#f3f5ef;--surface:#fff;--ink:#1d2a1f;--muted:#5d6b5f;--line:#d3dacb;--accent:#2f6b3a;--accent-ink:#fff;--warn:#8a5a00;--warn-bg:#fff3d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a15;--surface:#1d261f;--ink:#e8efe6;--muted:#9fb0a2;--line:#33423a;--accent:#7cc38a;--accent-ink:#0f1a12;--warn:#f0c36a;--warn-bg:#3a2f12}}
+:root[data-theme="dark"]{--bg:#141a15;--surface:#1d261f;--ink:#e8efe6;--muted:#9fb0a2;--line:#33423a;--accent:#7cc38a;--accent-ink:#0f1a12;--warn:#f0c36a;--warn-bg:#3a2f12}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 14px}
+.pre{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:12px 14px;margin:0 0 20px;font-size:.92rem}
+.trail{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none;font-size:.85rem}
+.trail li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.q{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:18px}
+.q h2{font-size:1.2rem;margin:0 0 6px}
+.q p{margin:0 0 14px;color:var(--muted)}
+.opts{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.opt{text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:14px;min-height:48px}
+.opt:hover{border-color:var(--accent)}
+.opt small{display:block;color:var(--muted)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.res{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.res h2{margin:0 0 12px;font-size:1.2rem}
+.item{border-left:6px solid var(--accent);background:var(--bg);border-radius:6px;padding:10px 14px;margin:8px 0}
+.item b{font-size:1.1rem}
+.item span{display:block;color:var(--muted);font-size:.92rem}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:12px;margin-top:12px}
+.bar{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:12px 18px;min-height:48px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.top{display:flex;justify-content:flex-end;min-height:0}
+.ed{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
+.ed h3{margin:0 0 8px;font-size:1rem}
+.f{display:block;margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+.f input,.f textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px;margin-top:3px}
+.f textarea{min-height:64px}
+.eq{border-left:4px solid var(--accent);padding-left:10px;margin:10px 0}
+.sm{background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;margin-top:8px}
+.stk{position:sticky;bottom:0;background:var(--bg);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+</style>
+<style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<main>
+<div class="top"><button class="btn ghost" id="editbtn" hidden="">Modifier les textes</button></div>
+<h1>Quel équipement GPS monter ?</h1>
+<p class="sub">Répondez aux questions : l’outil indique le matériel adapté à la machine.</p>
+<p class="pre"><b>À savoir :</b> cette liste évolue régulièrement. Elle ne concerne que les véhicules CNH équipés de valve CAN (TMR, donc après 2018).</p>
+<ol class="trail" id="trail" aria-label="Vos réponses"></ol>
+<div id="view" aria-live="polite"></div>
+<div id="editor" hidden=""></div>
+</main>
+<script type="application/json" id="data">{"start":{"q":"Quel type de machine ?","o":[["AFS Connect","r_afs"],["Non AFS Connect","predis"]]},"predis":{"q":"La machine est-elle prédisposée en usine ?","h":"Montage « predispo » : faisceaux et supports déjà présents sur la machine.","o":[["Oui, prédisposée","predispo"],["Non, pas de prédisposition","non"]]},"predispo":{"q":"Quel écran est intégré à la machine ?","o":[["AFS 700 Pro Plus","pp"],["AFS 700","a7"],["Pas d’écran intégré","sansecran"]]},"pp":{"q":"La machine est-elle équipée ISOBUS  d'origine?","o":[["Oui","ppiso"],["Non","r_noiso_pp"]]},"ppiso":{"q":"S’agit-il d’une batteuse ?","o":[["Non","r_pp"],["Oui, une batteuse","r_bat"]]},"a7":{"q":"La machine est-elle équipée ISOBUS d'origine ?","h":"Le résultat est le même avec ou sans ISOBUS.","o":[["Avec ISOBUS","r_a7"],["Sans ISOBUS","r_a7"]]},"sansecran":{"q":"La machine est-elle équipée ISOBUS d'origine ?","o":[["Oui","r_sansecran"],["Non","r_noiso_se"]]},"non":{"q":"La machine est-elle équipée ISOBUS d'origine ?","o":[["Non","r_non"],["Oui","r_non_iso"]]},"r_pp":{"r":"Montage prédisposé, écran AFS 700 Pro Plus avec ISOBUS","i":[["RS1 RTK",""]]},"r_bat":{"r":"Batteuse avec AFS 700 Pro Plus","i":[],"n":"La batteuse est exclue de cette configuration. Cette configuration ne figure pas dans la liste des montages prévus. Contactez le service agriculture de précision pour une étude au cas par cas."},"r_noiso_pp":{"r":"AFS 700 Pro Plus sans ISOBUS","i":[],"n":"Cette configuration ne figure pas dans la liste des montages prévus. Contactez le responsable agriculture de précision pour une étude au cas par cas."},"r_a7":{"r":"Montage prédisposé, écran intégré AFS 700 (avec ou sans ISOBUS)","i":[["AG 392 NAV III","Nécessite le remplacement du faisceau de toit"],["FleetPro","Ecran 10\", antenne RTK P5AH"]]},"r_sansecran":{"r":"Montage prédisposé, sans écran intégré, avec ISOBUS","i":[["Raven","CR7+\nCR12+ (pour de L'isobus en double écran) "],["Trimble","Si le client en est déjà équipé "]]},"r_noiso_se":{"r":"Prédisposée, sans écran intégré et sans ISOBUS","i":[],"n":"Cette configuration ne figure pas dans la liste des montages prévus. Contactez le service agriculture de précision pour une étude au cas par cas."},"r_non":{"r":"Montage non prédisposé, sans ISOBUS (avec ou sans écran intégré)","i":[["FleetPro","Ecran 10\", antenne RTK P5AH et moteur électrique E6"],["Raven","Ecran CR7+ ou CR12+ a la demande, antenne RS1 RTK"],["Trimble","Ecran GFX1060, antenne NAV860, Moteur SAM300"]]},"r_non_iso":{"r":"Montage non prédisposé, avec ISOBUS","i":[],"n":"Cette configuration ne figure pas dans la liste des montages prévus. Contactez le service agriculture de précision pour une étude au cas par cas."},"r_afs":{"r":"Machine AFS Connect","i":[["Équipement d’origine (AFS 1200 et antenne Vector)","Un autre type d'équipement impacterait fortement les performances du guidage"]]}}</script>
+<script>
+var N=JSON.parse(document.getElementById("data").textContent);
+var path=[],view=document.getElementById("view"),trail=document.getElementById("trail"),editor=document.getElementById("editor"),editbtn=document.getElementById("editbtn");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function go(k,label){path.push({k:k,label:label});render()}
+function back(){path.pop();render()}
+function reset(){path=[];render()}
+function render(){
+  var cur=path.length?path[path.length-1].k:"start",n=N[cur],h="";
+  trail.innerHTML=path.map(function(p){return"<li>"+esc(p.label)+"</li>"}).join("");
+  if(n.q){
+    h+='<section class="q"><h2>'+esc(n.q)+"</h2>"+(n.h?"<p>"+esc(n.h)+"</p>":"")+'<div class="opts">';
+    n.o.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+esc(o[0])+"</button>"});
+    h+="</div></section>";
+  }else{
+    h+='<section class="res"><h2>'+(n.i.length?"Équipements compatibles":"Pas de montage standard")+"</h2><p>"+esc(n.r)+"</p>";
+    n.i.forEach(function(x){h+='<div class="item"><b>'+esc(x[0])+"</b>"+(x[1]?"<span>"+esc(x[1])+"</span>":"")+"</div>"});
+    if(n.n)h+='<div class="note">'+esc(n.n)+"</div>";
+    h+="</section>";
+  }
+  h+='<div class="bar">'+(path.length?'<button class="btn ghost" id="b">Retour</button>':"")+(!n.q?'<button class="btn" id="r">Recommencer</button>':"")+"</div>";
+  view.innerHTML=h;
+  view.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var o=n.o[+b.dataset.i];go(o[1],o[0])}});
+  var bb=document.getElementById("b");if(bb)bb.onclick=back;
+  var rr=document.getElementById("r");if(rr)rr.onclick=reset;
+}
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function field(label,val,set,multi){var w=el("label","f",label),i=el(multi?"textarea":"input");i.value=val||"";i.oninput=function(){set(i.value)};w.appendChild(i);return w}
+function buildEditor(){
+  editor.textContent="";
+  Object.keys(N).forEach(function(k){
+    var n=N[k],c=el("section","ed");
+    if(n.q){
+      c.appendChild(el("h3","","Question"));
+      c.appendChild(field("Question",n.q,function(v){n.q=v}));
+      c.appendChild(field("Aide sous la question (facultatif)",n.h,function(v){n.h=v}));
+      n.o.forEach(function(o){c.appendChild(field("Réponse proposée",o[0],function(v){o[0]=v}))});
+    }else{
+      c.appendChild(el("h3","","Résultat"));
+      c.appendChild(field("Situation affichée",n.r,function(v){n.r=v}));
+      n.i.forEach(function(it,idx){
+        var q=el("div","eq");
+        q.appendChild(field("Équipement",it[0],function(v){it[0]=v}));
+        q.appendChild(field("Commentaire (facultatif)",it[1],function(v){it[1]=v},true));
+        var d=el("button","sm","Supprimer cet équipement");d.onclick=function(){n.i.splice(idx,1);buildEditor()};
+        q.appendChild(d);c.appendChild(q);
+      });
+      var a=el("button","sm","+ Ajouter un équipement");a.onclick=function(){n.i.push(["",""]);buildEditor()};
+      c.appendChild(a);
+      c.appendChild(field("Message d’avertissement (facultatif)",n.n,function(v){n.n=v},true));
+    }
+    editor.appendChild(c);
+  });
+  var bar=el("div","stk"),sv=el("button","btn","Enregistrer"),ca=el("button","btn ghost","Annuler"),st=el("span");
+  st.style.color="var(--muted)";
+  ca.onclick=function(){location.reload()};
+  sv.onclick=function(){save(st)};
+  bar.appendChild(sv);bar.appendChild(ca);bar.appendChild(st);editor.appendChild(bar);
+}
+async function save(st){
+  try{
+    st.textContent="Enregistrement…";
+    var a=await claude.use("artifact");
+    if(!a){st.textContent="Enregistrement impossible : connectez-vous avec votre compte Claude.";return}
+    var cl=document.documentElement.cloneNode(true);
+    cl.querySelector("#view").textContent="";cl.querySelector("#view").hidden=false;cl.querySelector("#trail").textContent="";cl.querySelector("#trail").hidden=false;
+    var e=cl.querySelector("#editor");e.textContent="";e.hidden=true;
+    cl.querySelector("#editbtn").hidden=true;
+    cl.querySelector("#data").textContent=JSON.stringify(N).replace(/</g,"\\u003c");
+    await a.publish("<!DOCTYPE html>\n"+cl.outerHTML);
+  }catch(err){st.textContent="Échec de l’enregistrement : "+(err&&err.message?err.message:"erreur")}
+}
+editbtn.onclick=function(){view.hidden=true;trail.hidden=true;editbtn.hidden=true;editor.hidden=false;buildEditor()};
+(async function(){try{
+  var u=await claude.use("user"),a=await claude.use("artifact");
+  if(u&&a&&await u.isOwner())editbtn.hidden=false;
+}catch(e){}})();
+render();
+</script>
+
+
+</body></html>
